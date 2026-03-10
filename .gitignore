@@ -1,5 +1,30 @@
+# Dependencies
 node_modules/
+frontend/node_modules/
+
+# Build output
 dist/
-.env
+frontend/dist/
+backend/survey-flow
 *.exe
 tmp/
+
+# Go build cache
+/backend/tmp/
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
