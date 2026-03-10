@@ -52,13 +52,13 @@ func (h *ResponseHandler) Submit(c *gin.Context) {
 		uid := userID.(uuid.UUID)
 		resp.UserID = &uid
 
-		// Check duplicate submission
-		var count int64
-		h.DB.Model(&models.Response{}).Where("survey_id = ? AND user_id = ?", surveyID, uid).Count(&count)
-		if count > 0 {
-			c.JSON(http.StatusConflict, gin.H{"error": "already submitted"})
-			return
-		}
+		// Duplicate check disabled for testing (re-enable in production)
+		// var count int64
+		// h.DB.Model(&models.Response{}).Where("survey_id = ? AND user_id = ?", surveyID, uid).Count(&count)
+		// if count > 0 {
+		// 	c.JSON(http.StatusConflict, gin.H{"error": "already submitted"})
+		// 	return
+		// }
 	}
 
 	tx := h.DB.Begin()

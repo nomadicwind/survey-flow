@@ -21,11 +21,14 @@ func (h *QuestionHandler) BatchSave(c *gin.Context) {
 		return
 	}
 
-	var questions []models.Question
-	if err := c.ShouldBindJSON(&questions); err != nil {
+	var body struct {
+		Questions []models.Question `json:"questions"`
+	}
+	if err := c.ShouldBindJSON(&body); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
+	questions := body.Questions
 
 	tx := h.DB.Begin()
 	// Delete existing questions
